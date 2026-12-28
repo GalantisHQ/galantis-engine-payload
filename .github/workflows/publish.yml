@@ -1,0 +1,52 @@
+# Publishes the package to npm when the tag of a new version, such as v1.0.1, is pushed. npm keeps with
+# it from which commit and by which workflow it was built. No token of npm is kept here.
+#
+# Version 1.0.0 was published by hand: a package has settings at npm from its first version on. For a
+# version npm already has, and for a package npm does not know yet, this workflow publishes nothing.
+#
+# Once, before the second version, on npmjs.com in the settings of the package, under Trusted publishing:
+# GitHub Actions, the owner and the name of this repository, `publish.yml`, and `npm publish` allowed.
+# npm drops such a setting when nothing is published with it within two days: make it on the day itself.
+name: Publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Is there something to publish?
+        id: version
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::The tag $GITHUB_REF_NAME is not version $version of package.json."; exit 1; }
+          asked() { curl -sS --retry 3 -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/$1"; }
+          known="$(asked "$name")"
+          there="$(asked "$name/$version")"
+          case "$known $there" in
+            '200 404') echo 'publish=yes' >> "$GITHUB_OUTPUT" ;;
+            '200 200') echo "::notice::npm already has $name $version. Nothing is published." ;;
+            '404 404') echo "::notice::npm does not know $name yet. Its first version is published by hand." ;;
+            *) echo "::error::npm answered $known and $there."; exit 1 ;;
+          esac
+      - if: steps.version.outputs.publish == 'yes'
+        run: npm ci --ignore-scripts
+      # The types and the tests go before it: see `prepublishOnly` in package.json.
+      - if: steps.version.outputs.publish == 'yes'
+        run: npm publish
