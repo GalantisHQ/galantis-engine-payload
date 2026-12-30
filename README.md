@@ -1,6 +1,12 @@
-# Payload email adapter for Galantis Engine
+[![Galantis Engine for Payload](https://raw.githubusercontent.com/GalantisHQ/galantis-engine-payload/main/.github/cover.png)](https://www.galantis.com/engine/payload)
 
-Password resets, verifications, form notices and your own emails leave Payload through our API. For Payload 3, on Node 22.12 and later.
+# Galantis Engine for Payload
+
+[![npm version](https://img.shields.io/npm/v/@galantis/payload-email?label=npm&color=143cff)](https://www.npmjs.com/package/@galantis/payload-email) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+
+[Guide for Payload](https://www.galantis.com/engine/payload) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
+
+The Payload email adapter of [Galantis Engine](https://www.galantis.com/engine): password resets, verifications, form notices and your own emails leave Payload through one email API. For Payload 3, on Node 22.12 and later.
 
 - **It goes over HTTPS**, so it works where a host blocks the ports of SMTP.
 - **A refusal is an error** with the reason, the way out and the page that explains it.
@@ -146,16 +152,21 @@ overrideRecipientAddress:
 
 That address plays a delivery, and nobody gets anything. `bounced@test.galantisemail.com` plays a bounce.
 
-## Do you need this package?
+## Why not SMTP?
 
-Payload's own `@payloadcms/email-nodemailer` sends through us too, over SMTP. Take that one if you use it already, and this one if your host blocks the ports, or if you want the reason of a refusal in your code. [The settings for SMTP](https://www.galantis.com/engine/payload)
+Payload's own `@payloadcms/email-nodemailer` sends over SMTP. This adapter sends over HTTPS. So your email also leaves from a host that blocks the mail ports, and your code can read why an email was refused.
 
 ## Work on the package
 
 `npm install`, then `npm test`. The tests run against a server on your own machine.
 
-## Help
+## Documentation and help
 
-[Payload with Galantis Engine](https://www.galantis.com/engine/payload) and support@galantis.com.
+- [Galantis Engine for Payload](https://www.galantis.com/engine/payload): how it works, with examples
+- [Documentation](https://www.galantis.com/engine/docs) and [every error with its fix](https://www.galantis.com/engine/messaging/errors)
+- For AI assistants and coding agents: [llms.txt](https://www.galantis.com/engine/llms.txt). Every page of the documentation is also there as Markdown: add `.md` to its address
+- Questions: support@galantis.com, or [an issue on GitHub](https://github.com/GalantisHQ/galantis-engine-payload/issues)
 
-Galantis is a trade name of DigiFist BV, Antwerp, Belgium. This package is open source under the [MIT licence](LICENSE). Payload is a trademark of its owner. This package is made by Galantis, not by Payload.
+## License
+
+[MIT](LICENSE). Galantis is a trade name of DigiFist BV, Antwerp, Belgium. Payload is a trademark of its owner. This package is made by Galantis, not by Payload.

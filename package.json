@@ -11,15 +11,17 @@
     "email",
     "transactional-email",
     "password-reset",
-    "galantis"
+    "galantis",
+    "email-api",
+    "galantis-engine"
   ],
   "homepage": "https://www.galantis.com/engine/payload",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GalantisHQ/payload-email-galantis.git"
+    "url": "git+https://github.com/GalantisHQ/galantis-engine-payload.git"
   },
   "bugs": {
-    "url": "https://github.com/GalantisHQ/payload-email-galantis/issues",
+    "url": "https://github.com/GalantisHQ/galantis-engine-payload/issues",
     "email": "support@galantis.com"
   },
   "license": "MIT",
