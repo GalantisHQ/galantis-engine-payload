@@ -1,8 +1,9 @@
-# Publishes the package to npm when the tag of a new version, such as v1.0.1, is pushed. npm keeps with
+# Publishes the package to npm when the tag of a new version, such as v1.0.2, is pushed. npm keeps with
 # it from which commit and by which workflow it was built. No token of npm is kept here.
 #
-# Version 1.0.0 was published by hand: a package has settings at npm from its first version on. For a
-# version npm already has, and for a package npm does not know yet, this workflow publishes nothing.
+# 1.0.1, the first version under this name, was published by hand: a package has settings at npm from
+# its first version on. For a version npm already has, and for a package npm does not know yet, this
+# workflow publishes nothing.
 #
 # Once, before the second version, on npmjs.com in the settings of the package, under Trusted publishing:
 # GitHub Actions, the owner and the name of this repository, `publish.yml`, and `npm publish` allowed.

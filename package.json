@@ -1,6 +1,6 @@
 {
-  "name": "@galantis/payload-email",
-  "version": "1.0.0",
+  "name": "@galantis/engine-payload",
+  "version": "1.0.1",
   "description": "Payload email adapter for Galantis Engine: password resets, verifications, form notices and your own email over one API.",
   "keywords": [
     "payload",

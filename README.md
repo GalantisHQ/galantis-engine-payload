@@ -2,7 +2,7 @@
 
 # Galantis Engine for Payload
 
-[![npm version](https://img.shields.io/npm/v/@galantis/payload-email?label=npm&color=143cff)](https://www.npmjs.com/package/@galantis/payload-email) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/@galantis/engine-payload?label=npm&color=143cff)](https://www.npmjs.com/package/@galantis/engine-payload) [![License: MIT](https://img.shields.io/badge/license-MIT-143cff)](LICENSE)
 
 [Guide for Payload](https://www.galantis.com/engine/payload) · [Documentation](https://www.galantis.com/engine/docs) · [Get an API key](https://console.engine.galantis.com/sign-up)
 
@@ -18,7 +18,7 @@ The Payload email adapter of [Galantis Engine](https://www.galantis.com/engine):
 ## Install
 
 ```bash
-pnpm add @galantis/payload-email
+pnpm add @galantis/engine-payload
 ```
 
 Make a key in the [console](https://console.engine.galantis.com) and put it in `.env`. With a sandbox key you write to our test addresses, such as `delivered@test.galantisemail.com`, in `cc` and `bcc` too, and nothing leaves. Another address is refused with `magic_recipient_required`.
@@ -28,7 +28,7 @@ GALANTIS_API_KEY=gk_...
 ```
 
 ```ts
-import { galantisAdapter } from '@galantis/payload-email'
+import { galantisAdapter } from '@galantis/engine-payload'
 import { buildConfig } from 'payload'
 
 export default buildConfig({
@@ -58,7 +58,7 @@ export default buildConfig({
 
 ```ts
 import { readFile } from 'node:fs/promises'
-import type { GalantisSendResult } from '@galantis/payload-email'
+import type { GalantisSendResult } from '@galantis/engine-payload'
 
 const sent = (await payload.sendEmail({
   to: 'ada@example.com',
@@ -101,7 +101,7 @@ Three headers are for us, and the person who gets the email doesn't see them:
 Give the email a key, and stop when we refused it. A connection that broke is worth another run. `JobCancelledError` is in Payload 3.80 and not in 3.60: there, throw the error as it is. Run `payload generate:types` after you add the task to `jobs.tasks`: before that TypeScript doesn't know its input.
 
 ```ts
-import type { GalantisErrorData } from '@galantis/payload-email'
+import type { GalantisErrorData } from '@galantis/engine-payload'
 import { APIError, JobCancelledError, type TaskConfig } from 'payload'
 
 export const orderShipped: TaskConfig<'orderShipped'> = {
