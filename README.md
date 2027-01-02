@@ -54,6 +54,16 @@ export default buildConfig({
 | `maxRetries` | How often a call is made again when the connection or our API fails. Twice if you leave it out |
 | `baseUrl` | Another address of the API, for a test |
 
+## Test it on your own machine
+
+```bash
+npx mocksend run -- npm run dev
+```
+
+Put your own start command behind the two dashes. You need no key. Each email that this adapter sends lands in [Mocksend by Galantis Engine](https://github.com/GalantisHQ/galantis-engine-mocksend), and nobody gets it. You read it at http://127.0.0.1:4800, with its links.
+
+An app in a container, or in Bun or Deno, doesn't take part in this. It sends for real until you [set its address](https://github.com/GalantisHQ/galantis-engine-mocksend/blob/main/docs/connect-your-app.md).
+
 ## Send an email of your own
 
 ```ts
